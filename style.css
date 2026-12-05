@@ -1,0 +1,96 @@
+:root {
+  --bg: #eef1f4;
+  --surface: #ffffff;
+  --ink: #1b2430;
+  --muted: #647081;
+  --line: #d5dbe2;
+  --accent: #1f5fbf;
+  --done: #2e7d5b;
+  --danger: #b3382c;
+  --warn-bg: #fff4d6;
+  --warn-ink: #6b4b00;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 2rem 1rem;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+.app {
+  max-width: 36rem;
+  margin: 0 auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+h1 { margin: 0 0 1rem; font-size: 1.6rem; }
+
+button, input { font: inherit; }
+
+button {
+  cursor: pointer;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 0.45rem 0.9rem;
+}
+button:hover { border-color: var(--accent); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.add-form { display: flex; gap: 0.5rem; }
+.add-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.add-form button { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+.error { margin: 0.4rem 0 0; color: var(--danger); font-size: 0.9rem; }
+
+.warning {
+  margin-bottom: 1rem;
+  padding: 0.7rem 0.9rem;
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+  border-radius: 8px;
+}
+
+.filters { display: flex; gap: 0.5rem; margin: 1.25rem 0 0.75rem; flex-wrap: wrap; }
+.filter-btn.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+  font-weight: 600;
+}
+
+.list { list-style: none; margin: 0; padding: 0; }
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--line);
+}
+.item-title { flex: 1; overflow-wrap: anywhere; }
+.item.done .item-title { color: var(--muted); text-decoration: line-through; }
+.item.done .toggle-btn { color: var(--done); border-color: var(--done); }
+.delete-btn { color: var(--danger); }
+
+.empty { margin: 1rem 0 0; color: var(--muted); text-align: center; }
+
+@media (max-width: 30rem) {
+  .item { flex-wrap: wrap; }
+  .item-title { flex-basis: 100%; }
+}
